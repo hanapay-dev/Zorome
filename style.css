@@ -13,7 +13,7 @@ body {
     width: 100vw;
 }
 
-/* メメイン画面（左側） */
+/* メイン画面（左側） */
 .game-main {
     flex: 1;
     display: flex;
@@ -72,7 +72,7 @@ h1 {
     box-shadow: 0 0 25px rgba(0, 243, 255, 0.4), inset 0 0 30px rgba(0, 243, 255, 0.2); 
     padding: 25px;
     box-sizing: border-box;
-    margin-bottom: 25px; 
+    margin-bottom: 20px; /* 結果表示との間隔 */
 }
 
 /* サイコロ本体 */
@@ -126,9 +126,20 @@ h1 {
 .dice .dot.bc { grid-area: 3 / 2; }
 .dice .dot.br { grid-area: 3 / 3; }
 
+/* 結果テキスト */
+.result-area {
+    font-size: 1.8rem;
+    font-weight: bold;
+    min-height: 40px;
+    text-align: center;
+    color: #00f3ff;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    margin-bottom: 25px; /* ボタンとの間隔 */
+}
+
 /* ボタンエリア */
 .action-area {
-    margin-bottom: 25px; 
+    margin-bottom: 20px; 
 }
 
 /* 「サイコロを振る！」ボタン */
@@ -157,16 +168,6 @@ h1 {
     transform: translateY(5px) !important;
     cursor: not-allowed !important;
     color: #555 !important;
-}
-
-/* 結果テキスト */
-.result-area {
-    font-size: 1.8rem;
-    font-weight: bold;
-    min-height: 40px;
-    text-align: center;
-    color: #00f3ff;
-    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
 }
 
 /* バージョン情報 */
@@ -213,7 +214,7 @@ h1 {
 }
 
 /* テーブル構造 */
-.history-sidebar .stats-table {
+.stats-table {
     display: flex;
     flex-direction: column;
     flex: 1; 
@@ -266,8 +267,7 @@ h1 {
 .stats-table td { color: #aaccff; }
 .stats-table td:nth-child(2) { color: #6688aa; }
 
-
-/* ★リセットボタンエリア（2種類のボタンを識別化） */
+/* リセットボタンエリア */
 .reset-button-group {
     display: flex;
     flex-direction: column;
@@ -276,7 +276,6 @@ h1 {
     width: 100%;
 }
 
-/* 1. 選択中の個数リセット（枠線のみ・控えめ） */
 .btn-reset-current {
     padding: 10px;
     background-color: transparent;
@@ -294,7 +293,6 @@ h1 {
     box-shadow: 0 0 10px rgba(255, 68, 119, 0.3);
 }
 
-/* 2. ALLリセット（全塗りグラデーション・目立つ危険色） */
 .btn-reset-all {
     padding: 12px;
     background: linear-gradient(135deg, #cc0044 0%, #880022 100%);
@@ -312,7 +310,6 @@ h1 {
     background: linear-gradient(135deg, #ff0055 0%, #aa0033 100%);
     box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
 }
-
 
 @media (max-width: 768px) {
     body { overflow-y: auto; }
