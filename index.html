@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zorome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <main class="game-main">
+            <h1>Zorome</h1>
+            
+            <div class="setup-area">
+                <label for="dice-count-select">サイコロの個数:</label>
+                <select id="dice-count-select">
+                    <option value="3">3個</option>
+                    <option value="4">4個</option>
+                    <option value="5">5個</option>
+                    <option value="6" selected>6個</option>
+                    <option value="7">7個</option>
+                    <option value="8">8個</option>
+                    <option value="9">9個</option>
+                    <option value="10">10個</option>
+                </select>
+            </div>
+
+            <div class="dice-area" id="dice-bowl">
+                </div>
+
+            <div class="action-area">
+                <button id="roll-button">サイコロを振る！</button>
+            </div>
+
+            <div class="result-area">
+                <span id="result-text">ボタンを押してスタート</span>
+            </div>
+
+            <div class="version-display">Ver 1.0</div>
+        </main>
+
+        <aside class="history-sidebar">
+            <h2>統計データ</h2>
+            <div class="total-rolls">
+                合計プレイ回数: <span id="total-count">0</span> 回
+            </div>
+            
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>状態 / 役名</th>
+                        <th>本来の確率</th>
+                        <th>回数</th>
+                        <th>実戦確率</th>
+                    </tr>
+                </thead>
+                <tbody id="stats-body">
+                    </tbody>
+            </table>
+
+            <div class="reset-button-group">
+                <button id="reset-stats-button" class="btn-reset-current">選択中の個数をリセット</button>
+                <button id="reset-all-stats-button" class="btn-reset-all">全ての統計データをリセット (ALL)</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
